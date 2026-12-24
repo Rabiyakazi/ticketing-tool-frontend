@@ -1,0 +1,461 @@
+
+.registerPage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 45px 20px 25px;
+  background: #0a0f2a;
+  color: #ffffff;
+}
+
+.backgroundImage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/ticketing-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.backgroundOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 15, 42, 0.88),
+      rgba(10, 15, 42, 0.72),
+      rgba(10, 15, 42, 0.88)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(27, 42, 107, 0.25),
+      rgba(10, 15, 42, 0.72)
+    );
+}
+
+.pageContent {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.registerCard {
+  width: 100%;
+  padding: 38px 45px;
+  border: 1px solid rgba(212, 175, 106, 0.38);
+  border-radius: 18px;
+  background: rgba(10, 15, 42, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d8dce8;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #d4af6a;
+}
+
+.secureTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e2c58e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.heading {
+  text-align: center;
+  margin: 0 auto 36px;
+  max-width: 570px;
+}
+
+.logoIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 17px;
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  border-radius: 15px;
+  color: #e2c58e;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 106, 0.2),
+    rgba(184, 148, 79, 0.06)
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.eyebrow {
+  margin-bottom: 10px;
+  color: #d4af6a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.heading h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: #c4cada;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.sectionIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e2c58e;
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  border-radius: 10px;
+  background: rgba(212, 175, 106, 0.09);
+}
+
+.sectionHeading h2 {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.sectionHeading p {
+  margin-top: 4px;
+  color: #9fa9c0;
+  font-size: 11px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.formGroup {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label {
+  color: #e7e9ef;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.required {
+  color: #e2bd7a;
+}
+
+.optional {
+  margin-left: 5px;
+  color: #929db4;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.formGroup input {
+  width: 100%;
+  height: 47px;
+  padding: 0 14px;
+  border: 1px solid rgba(205, 213, 231, 0.23);
+  border-radius: 7px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.065);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.formGroup input::placeholder {
+  color: #929bb0;
+  opacity: 1;
+}
+
+.formGroup input:focus {
+  border-color: #d4af6a;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.12);
+}
+
+.inputWithIcon {
+  position: relative;
+}
+
+.inputWithIcon > svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  color: #c9a86a;
+  pointer-events: none;
+}
+
+.inputWithIcon input {
+  padding-left: 40px;
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordWrapper input {
+  padding-right: 45px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  height: 47px;
+  width: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #b5bed0;
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: #e2c58e;
+}
+
+.fieldHint {
+  color: #929db4;
+  font-size: 10px;
+}
+
+.error {
+  color: #ff9a9a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sectionDivider {
+  height: 1px;
+  margin: 32px 0 27px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.roleNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 15px 17px;
+  border: 1px solid rgba(212, 175, 106, 0.24);
+  border-radius: 8px;
+  background: rgba(212, 175, 106, 0.07);
+  color: #e2c58e;
+}
+
+.roleNote svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.roleNote p {
+  color: #d2d6e1;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.successMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid rgba(93, 190, 142, 0.35);
+  border-radius: 8px;
+  background: rgba(50, 140, 98, 0.13);
+  color: #a8e5c5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.successMessage svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+  border: 1px solid #d4af6a;
+  border-radius: 7px;
+  color: #11172e;
+  background: linear-gradient(135deg, #e0c38e, #c9a86a);
+  box-shadow: 0 7px 20px rgba(201, 168, 106, 0.17);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ecd4a6, #d4af6a);
+  box-shadow: 0 10px 25px rgba(201, 168, 106, 0.25);
+}
+
+.signInText {
+  margin-top: 26px;
+  text-align: center;
+  color: #b7bfd0;
+  font-size: 12px;
+}
+
+.signInText a {
+  color: #e2c58e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signInText a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer {
+  padding: 0 10px;
+  color: rgba(216, 220, 232, 0.7);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 700px) {
+  .registerPage {
+    padding: 25px 15px;
+  }
+
+  .registerCard {
+    padding: 30px 26px;
+  }
+
+  .formGrid {
+    gap: 19px 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .registerPage {
+    padding: 16px 10px;
+  }
+
+  .registerCard {
+    padding: 23px 17px;
+    border-radius: 13px;
+  }
+
+  .topBar {
+    margin-bottom: 25px;
+  }
+
+  .secureTag {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .backLink {
+    font-size: 11px;
+  }
+
+  .heading {
+    margin-bottom: 29px;
+  }
+
+  .heading h1 {
+    font-size: 27px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sectionDivider {
+    margin: 27px 0 24px;
+  }
+
+  .footer {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formGroup input,
+  .submitButton {
+    transition: none;
+  }
+}

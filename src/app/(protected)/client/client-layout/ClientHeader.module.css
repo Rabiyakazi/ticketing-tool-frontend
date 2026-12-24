@@ -1,0 +1,1095 @@
+
+/* =========================================================
+   CYRADESK - PREMIUM HEADER
+   Royal Blue | Midnight Indigo | Champagne Gold
+========================================================= */
+
+.header {
+  --header-indigo: #263966;
+  --header-deep: #172344;
+  --header-blue: #5578c5;
+  --header-gold: #d6b779;
+  --header-gold-light: #f5e5bd;
+
+  position: relative;
+  isolation: isolate;
+  z-index: 40;
+
+  width: 100%;
+  min-height: 76px;
+  padding: 0 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  overflow: visible;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(82, 119, 197, 0.12),
+      transparent 38%
+    ),
+    linear-gradient(
+      110deg,
+      #ffffff 0%,
+      #fcfbf9 48%,
+      #f8f8fc 100%
+    );
+
+  border-bottom: 1px solid rgba(52, 69, 112, 0.10);
+
+  box-shadow:
+    0 4px 18px rgba(32, 47, 82, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Animated header glow */
+
+.headerGlow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  top: 0;
+  left: 15%;
+
+  width: 42%;
+  height: 100%;
+
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(83, 119, 194, 0.055),
+    rgba(214, 183, 121, 0.065),
+    transparent
+  );
+
+  filter: blur(15px);
+
+  animation: headerGlowMove 9s ease-in-out infinite alternate;
+}
+
+/* =========================================================
+   LEFT SECTION
+========================================================= */
+
+.headerLeft {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.menuButton {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(66, 89, 145, 0.13);
+  border-radius: 11px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f0f2f9
+  );
+
+  color: #354c83;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 9px rgba(34, 52, 95, 0.07),
+    inset 0 1px 0 #ffffff;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.menuButton:hover {
+  transform: translateY(-2px);
+
+  color: #ffffff;
+
+  border-color: #536eaa;
+
+  background: linear-gradient(
+    135deg,
+    #405b98,
+    #24375f
+  );
+
+  box-shadow:
+    0 5px 15px rgba(39, 61, 110, 0.22),
+    0 0 12px rgba(85, 120, 197, 0.13);
+}
+
+.headingContent {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Breadcrumb */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+}
+
+.breadcrumbBrand {
+  color: #405a96;
+}
+
+.breadcrumbDivider {
+  color: #b3b9c8;
+}
+
+.breadcrumbWorkspace {
+  color: #9299a9;
+}
+
+/* Page heading */
+
+.pageTitle {
+  margin: 0;
+
+  color: #202c49;
+
+  font-family:
+    "Aptos Display",
+    "Segoe UI Variable Display",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   RIGHT SECTION
+========================================================= */
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 19px;
+
+  flex-shrink: 0;
+}
+
+/* Small portal identity */
+
+.headerAccent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 11px;
+
+  border: 1px solid rgba(66, 89, 145, 0.12);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(70, 99, 161, 0.055),
+    rgba(214, 183, 121, 0.08)
+  );
+
+  color: #64718e;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.25px;
+}
+
+.accentDot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #4e9c7d;
+
+  box-shadow:
+    0 0 0 3px rgba(78, 156, 125, 0.10),
+    0 0 8px rgba(78, 156, 125, 0.32);
+
+  animation: accentPulse 2.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.profileWrapper {
+  position: relative;
+  z-index: 60;
+}
+
+.profileButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 218px;
+  min-height: 54px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 6px 11px 6px 7px;
+
+  border: 1px solid rgba(75, 99, 154, 0.19);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(246, 247, 252, 0.98)
+    );
+
+  color: #26375e;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  box-shadow:
+    0 3px 12px rgba(31, 48, 88, 0.07),
+    inset 0 1px 0 #ffffff;
+
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+/* Golden-blue moving reflection */
+
+.profileButton::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  left: -120%;
+
+  width: 75%;
+  height: 100%;
+
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(92, 127, 201, 0.10),
+    rgba(230, 199, 139, 0.22),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.7s ease;
+}
+
+.profileButton:hover::before {
+  left: 145%;
+}
+
+.profileButton:hover,
+.profileButtonOpen {
+  transform: translateY(-2px);
+
+  border-color: rgba(185, 151, 88, 0.60);
+
+  background: linear-gradient(
+    115deg,
+    #ffffff,
+    #f8f5ed
+  );
+
+  box-shadow:
+    0 7px 20px rgba(39, 57, 99, 0.12),
+    0 0 0 3px rgba(214, 183, 121, 0.09),
+    0 0 17px rgba(81, 111, 177, 0.10);
+}
+
+/* Avatar */
+
+.profileAvatar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(248, 225, 174, 0.85);
+  border-radius: 11px;
+
+  background: linear-gradient(
+    145deg,
+    #536fae 0%,
+    #344b80 53%,
+    #23365e 100%
+  );
+
+  color: #fff2d2;
+
+  box-shadow:
+    0 3px 10px rgba(37, 57, 103, 0.23),
+    0 0 10px rgba(214, 183, 121, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.24);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profileButton:hover .profileAvatar,
+.profileButtonOpen .profileAvatar {
+  transform: rotate(-4deg) scale(1.04);
+
+  box-shadow:
+    0 4px 13px rgba(37, 57, 103, 0.28),
+    0 0 15px rgba(214, 183, 121, 0.32);
+}
+
+.avatarShine {
+  position: absolute;
+
+  top: -50%;
+  left: -100%;
+
+  width: 65%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  animation: avatarShine 5s ease-in-out infinite;
+}
+
+/* Profile text */
+
+.profileDetails {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profileName {
+  color: #26375e;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+}
+
+.profileRole {
+  color: #8790a4;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.profileChevron {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  background: rgba(64, 88, 143, 0.07);
+
+  color: #526b9f;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.profileButtonOpen .profileChevron {
+  transform: rotate(180deg);
+
+  color: #9a773e;
+
+  background: rgba(214, 183, 121, 0.16);
+}
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.profileDropdown {
+  position: absolute;
+
+  top: calc(100% + 13px);
+  right: 0;
+
+  width: 275px;
+  padding: 15px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(94, 113, 160, 0.20);
+  border-radius: 15px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f8f9fd 65%,
+    #fbf8f0 100%
+  );
+
+  box-shadow:
+    0 16px 40px rgba(22, 36, 69, 0.17),
+    0 0 0 3px rgba(214, 183, 121, 0.07),
+    inset 0 1px 0 #ffffff;
+
+  animation: dropdownReveal 0.22s ease both;
+}
+
+.dropdownGlow {
+  position: absolute;
+  z-index: 0;
+
+  top: -70px;
+  right: -65px;
+
+  width: 180px;
+  height: 150px;
+
+  pointer-events: none;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(78, 111, 182, 0.14),
+    rgba(214, 183, 121, 0.08) 45%,
+    transparent 72%
+  );
+
+  filter: blur(8px);
+}
+
+.dropdownTop,
+.dropdownDivider,
+.accountInfo,
+.dropdownFooter {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dropdown identity */
+
+.dropdownTop {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.dropdownAvatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(224, 197, 145, 0.75);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #536fae,
+    #263b68
+  );
+
+  color: #fff0ce;
+
+  box-shadow:
+    0 4px 12px rgba(37, 57, 103, 0.20),
+    0 0 10px rgba(214, 183, 121, 0.14);
+}
+
+.dropdownIdentity {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dropdownIdentity strong {
+  color: #27375b;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.dropdownIdentity span {
+  color: #818ba0;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dropdownClose {
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #8791a4;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dropdownClose:hover {
+  color: #354c83;
+  background: rgba(67, 91, 146, 0.09);
+  transform: rotate(90deg);
+}
+
+.dropdownDivider {
+  height: 1px;
+  margin: 14px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(81, 104, 155, 0.20),
+    rgba(214, 183, 121, 0.45),
+    transparent
+  );
+}
+
+/* Account access information */
+
+.accountInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px;
+
+  border: 1px solid rgba(77, 99, 150, 0.10);
+  border-radius: 10px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(73, 101, 165, 0.06),
+    rgba(214, 183, 121, 0.09)
+  );
+}
+
+.accountIcon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(214, 183, 121, 0.38);
+  border-radius: 9px;
+
+  background: #f5eddb;
+
+  color: #536b9c;
+}
+
+.accountInfo > div:nth-child(2) {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.accountLabel {
+  color: #929bad;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.accountInfo strong {
+  color: #354b7b;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.accessIndicator {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #4b9b78;
+
+  box-shadow: 0 0 8px rgba(75, 155, 120, 0.35);
+}
+
+/* Dropdown footer */
+
+.dropdownFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  margin-top: 13px;
+  padding-top: 11px;
+
+  border-top: 1px solid rgba(75, 98, 147, 0.09);
+
+  color: #9a835b;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.35px;
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+:global([data-theme="dark"]) .header {
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(70, 103, 183, 0.17),
+      transparent 40%
+    ),
+    linear-gradient(
+      110deg,
+      #111b30 0%,
+      #0e1729 55%,
+      #0b1322 100%
+    );
+
+  border-bottom-color: rgba(181, 195, 222, 0.12);
+
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+:global([data-theme="dark"]) .menuButton {
+  color: #d9e3f5;
+  background: linear-gradient(145deg, #243655, #172641);
+  border-color: rgba(151, 174, 220, 0.16);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+:global([data-theme="dark"]) .menuButton:hover {
+  color: #fff0cf;
+  background: linear-gradient(135deg, #405b98, #24375f);
+  border-color: rgba(214, 183, 121, 0.45);
+}
+
+:global([data-theme="dark"]) .breadcrumbBrand {
+  color: #9db5e7;
+}
+
+:global([data-theme="dark"]) .breadcrumbDivider {
+  color: #64738e;
+}
+
+:global([data-theme="dark"]) .breadcrumbWorkspace {
+  color: #8796b0;
+}
+
+:global([data-theme="dark"]) .pageTitle {
+  color: #f0f3fa;
+}
+
+:global([data-theme="dark"]) .headerAccent {
+  background: linear-gradient(
+    110deg,
+    rgba(75, 105, 170, 0.14),
+    rgba(214, 183, 121, 0.09)
+  );
+
+  border-color: rgba(142, 162, 204, 0.15);
+  color: #b7c4db;
+}
+
+:global([data-theme="dark"]) .profileButton {
+  background: linear-gradient(
+    115deg,
+    #1d2b46,
+    #17233a
+  );
+
+  border-color: rgba(142, 162, 204, 0.23);
+
+  box-shadow:
+    0 4px 13px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+:global([data-theme="dark"]) .profileButton:hover,
+:global([data-theme="dark"]) .profileButtonOpen {
+  background: linear-gradient(
+    115deg,
+    #253655,
+    #1a2942
+  );
+
+  border-color: rgba(214, 183, 121, 0.55);
+
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, 0.28),
+    0 0 0 3px rgba(214, 183, 121, 0.07);
+}
+
+:global([data-theme="dark"]) .profileName {
+  color: #f0f3fa;
+}
+
+:global([data-theme="dark"]) .profileRole {
+  color: #a9b7ce;
+}
+
+:global([data-theme="dark"]) .profileChevron {
+  color: #b7c7e4;
+  background: rgba(142, 162, 204, 0.12);
+}
+
+:global([data-theme="dark"]) .profileButtonOpen .profileChevron {
+  color: #f0d39b;
+  background: rgba(214, 183, 121, 0.14);
+}
+
+:global([data-theme="dark"]) .profileDropdown {
+  background: linear-gradient(
+    145deg,
+    #1b2942,
+    #111d32 70%,
+    #1b2334
+  );
+
+  border-color: rgba(142, 162, 204, 0.20);
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.42),
+    0 0 0 3px rgba(214, 183, 121, 0.045);
+}
+
+:global([data-theme="dark"]) .dropdownIdentity strong {
+  color: #f0f3fa;
+}
+
+:global([data-theme="dark"]) .dropdownIdentity span {
+  color: #a9b7ce;
+}
+
+:global([data-theme="dark"]) .dropdownClose {
+  color: #aab9d0;
+}
+
+:global([data-theme="dark"]) .dropdownClose:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:global([data-theme="dark"]) .dropdownDivider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(142, 162, 204, 0.20),
+    rgba(214, 183, 121, 0.35),
+    transparent
+  );
+}
+
+:global([data-theme="dark"]) .accountInfo {
+  background: linear-gradient(
+    110deg,
+    rgba(75, 105, 170, 0.13),
+    rgba(214, 183, 121, 0.08)
+  );
+
+  border-color: rgba(142, 162, 204, 0.13);
+}
+
+:global([data-theme="dark"]) .accountIcon {
+  background: #263653;
+  border-color: rgba(214, 183, 121, 0.30);
+  color: #e3c68e;
+}
+
+:global([data-theme="dark"]) .accountLabel {
+  color: #9eacc3;
+}
+
+:global([data-theme="dark"]) .accountInfo strong {
+  color: #e1e9f6;
+}
+
+:global([data-theme="dark"]) .dropdownFooter {
+  color: #d6bd8e;
+  border-top-color: rgba(142, 162, 204, 0.12);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+  .header {
+    padding: 0 19px;
+  }
+
+  .headerRight {
+    gap: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    min-height: 70px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .headerLeft {
+    gap: 11px;
+  }
+
+  .headerAccent {
+    display: none;
+  }
+
+  .profileButton {
+    min-width: auto;
+    padding-right: 8px;
+    gap: 8px;
+  }
+
+  .profileDetails {
+    max-width: 125px;
+  }
+
+  .pageTitle {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    min-height: 66px;
+    padding: 0 10px;
+  }
+
+  .headerLeft {
+    gap: 8px;
+  }
+
+  .menuButton {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+  }
+
+  .breadcrumb {
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .pageTitle {
+    font-size: 15px;
+  }
+
+  .profileButton {
+    min-height: 43px;
+    padding: 4px 6px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .profileAvatar {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+  }
+
+  .profileAvatar svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .profileDetails {
+    display: none;
+  }
+
+  .profileChevron {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+  }
+
+  .profileDropdown {
+    width: min(275px, calc(100vw - 20px));
+  }
+}
+
+@media (max-width: 350px) {
+  .breadcrumbWorkspace {
+    display: none;
+  }
+
+  .breadcrumbDivider {
+    display: none;
+  }
+
+  .header {
+    padding: 0 8px;
+  }
+
+  .pageTitle {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes headerGlowMove {
+  0% {
+    transform: translateX(-15%);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateX(35%);
+    opacity: 1;
+  }
+}
+
+@keyframes accentPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(78, 156, 125, 0.10), 0 0 8px rgba(78, 156, 125, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(78, 156, 125, 0.07), 0 0 13px rgba(78, 156, 125, 0.38);
+  }
+}
+
+@keyframes avatarShine {
+  0%, 45% {
+    left: -100%;
+  }
+
+  70%, 100% {
+    left: 145%;
+  }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .headerGlow,
+  .accentDot,
+  .avatarShine,
+  .profileDropdown {
+    animation: none !important;
+  }
+
+  .menuButton,
+  .profileButton,
+  .profileAvatar,
+  .profileChevron,
+  .dropdownClose {
+    transition: none !important;
+  }
+}
