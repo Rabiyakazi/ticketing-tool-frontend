@@ -937,3 +937,45 @@
     transition: none !important;
   }
 }
+/* Desktop collapsed sidebar */
+@media (min-width: 901px) {
+  .sidebar {
+    transition:
+      width 0.3s ease,
+      min-width 0.3s ease;
+  }
+
+  .sidebar.collapsed {
+    width: 78px;
+    min-width: 78px;
+  }
+
+  .sidebar.collapsed .brand {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sidebar.collapsed .brandText,
+  .sidebar.collapsed .navItem span,
+  .sidebar.collapsed .navItem .lockIcon,
+  .sidebar.collapsed .subMenu,
+  .sidebar.collapsed .logoutButton span {
+    display: none;
+  }
+
+  .sidebar.collapsed .navItem,
+  .sidebar.collapsed .logoutButton {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .sidebar.collapsed .navItem svg,
+  .sidebar.collapsed .logoutButton svg {
+    flex-shrink: 0;
+  }
+
+  .sidebar.collapsed .searchContainer {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
