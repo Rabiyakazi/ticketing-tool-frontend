@@ -1,10 +1,13 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-import ClientSidebar from "./ClientSidebar";
+import ClientSidebar, {
+  getSearchableItems,
+  navigation,
+} from "./ClientSidebar";
+
 import ClientHeader from "./ClientHeader";
 import styles from "../client-dashboard.module.css";
 
@@ -16,9 +19,32 @@ export default function ClientShell({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
+  const [searchQuery, setSearchQuery] = useState("");
+
   const [themePreference, setThemePreference] = useState("light");
   const [systemTheme, setSystemTheme] = useState("light");
   const [themeLoaded, setThemeLoaded] = useState(false);
+
+  // Prepare searchable pages from the existing sidebar navigation.
+  const searchableItems = useMemo(
+    () => getSearchableItems(navigation),
+    []
+  );
+
+  // Filter pages using the header search.
+  const searchResults = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) return [];
+
+    return searchableItems.filter((item) => {
+      return (
+        item.title.toLowerCase().includes(query) ||
+        item.section.toLowerCase().includes(query) ||
+        item.href.toLowerCase().includes(query)
+      );
+    });
+  }, [searchQuery, searchableItems]);
 
   // Authentication
   useEffect(() => {
@@ -34,12 +60,13 @@ export default function ClientShell({ children }) {
     setAuthorized(true);
   }, [router]);
 
-  // Close mobile menu after navigation
+  // Close mobile menu and clear search after navigation.
   useEffect(() => {
     setMobileMenuOpen(false);
+    setSearchQuery("");
   }, [pathname]);
 
-  // Handle the header hamburger button
+  // Handle the header hamburger button.
   const handleMenuClick = () => {
     if (window.matchMedia("(max-width: 900px)").matches) {
       setMobileMenuOpen((previous) => !previous);
@@ -113,7 +140,7 @@ export default function ClientShell({ children }) {
     };
   }, []);
 
-  // Determine the actual theme
+  // Determine the actual theme.
   const activeTheme =
     themePreference === "system"
       ? systemTheme
@@ -124,19 +151,6 @@ export default function ClientShell({ children }) {
     sessionStorage.removeItem("cyradesk_client_authenticated");
     router.replace("/login");
   };
-
-  // Page title
-  const lastSegment = pathname
-    .split("/")
-    .filter(Boolean)
-    .pop();
-
-  const pageTitle =
-    pathname === "/client/dashboard"
-      ? "Dashboard"
-      : (lastSegment || "Client")
-          .replaceAll("-", " ")
-          .replace(/\b\w/g, (char) => char.toUpperCase());
 
   if (!authorized || !themeLoaded) {
     return (
@@ -171,8 +185,11 @@ export default function ClientShell({ children }) {
 
       <div className={styles.mainArea}>
         <ClientHeader
-          title={pageTitle}
           onMenuClick={handleMenuClick}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          searchResults={searchResults}
+          onSearchResultClick={() => setSearchQuery("")}
         />
 
         <main className={styles.pageContent}>

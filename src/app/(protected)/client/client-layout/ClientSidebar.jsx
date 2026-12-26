@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -29,12 +30,11 @@ import {
   LockKeyhole,
   X,
   UserPlus,
-  Search,
 } from "lucide-react";
 
 import styles from "./ClientSidebar.module.css";
 
-const navigation = [
+export const navigation = [
   {
     title: "Dashboard",
     icon: LayoutDashboard,
@@ -251,8 +251,8 @@ const navigation = [
   },
 ];
 
-// Get all directly accessible pages for sidebar search.
-const getSearchableItems = (items, parents = []) =>
+// Create a searchable list of all pages, including nested pages.
+export const getSearchableItems = (items, parents = []) =>
   items.flatMap((item) => {
     const currentParents = [...parents, item.title];
 
@@ -281,7 +281,11 @@ const getActiveParents = (items, pathname, parents = []) => {
     }
 
     if (item.children?.length) {
-      const result = getActiveParents(item.children, pathname, currentParents);
+      const result = getActiveParents(
+        item.children,
+        pathname,
+        currentParents
+      );
 
       if (result) return result;
     }
@@ -297,12 +301,7 @@ export default function ClientSidebar({
   onClose,
 }) {
   const pathname = usePathname();
-
   const [expanded, setExpanded] = useState({});
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const searchableItems = useMemo(() => getSearchableItems(navigation), []);
 
   // Automatically expand the parent menu of the active page.
   useEffect(() => {
@@ -311,7 +310,9 @@ export default function ClientSidebar({
     if (activeParents?.length) {
       setExpanded((previous) => ({
         ...previous,
-        ...Object.fromEntries(activeParents.map((title) => [title, true])),
+        ...Object.fromEntries(
+          activeParents.map((title) => [title, true])
+        ),
       }));
     }
   }, [pathname]);
@@ -323,27 +324,8 @@ export default function ClientSidebar({
     }));
   };
 
-  const filteredItems = searchableItems.filter((item) => {
-    const query = searchQuery.trim().toLowerCase();
-
-    return (
-      item.title.toLowerCase().includes(query) ||
-      item.section.toLowerCase().includes(query)
-    );
-  });
-
-  const handleSearchToggle = () => {
-    setSearchOpen((previous) => !previous);
-    setSearchQuery("");
-  };
-
-  const handleResultClick = () => {
-    setSearchOpen(false);
-    setSearchQuery("");
-    onClose?.();
-  };
-
-  const getItemHref = (item) => item.href || `/client/${item.slug || ""}`;
+  const getItemHref = (item) =>
+    item.href || `/client/${item.slug || ""}`;
 
   const isItemActive = (item) => {
     const href = getItemHref(item);
@@ -364,7 +346,8 @@ export default function ClientSidebar({
       const href = getItemHref(item);
 
       const active = pathname === href;
-      const childActive = hasChildren && item.children.some(isItemActive);
+      const childActive =
+        hasChildren && item.children.some(isItemActive);
 
       const isOpen = Boolean(expanded[item.title]);
 
@@ -384,10 +367,17 @@ export default function ClientSidebar({
               <span>{item.title}</span>
 
               {item.restricted && (
-                <LockKeyhole size={13} className={styles.lockIcon} />
+                <LockKeyhole
+                  size={13}
+                  className={styles.lockIcon}
+                />
               )}
 
-              {isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+              {isOpen ? (
+                <ChevronDown size={15} />
+              ) : (
+                <ChevronRight size={15} />
+              )}
             </button>
           ) : (
             <Link
@@ -423,8 +413,8 @@ export default function ClientSidebar({
         </div>
 
         <div className={styles.brandText}>
-          <h2>CyraDesk</h2>
-          <span>IT SERVICE MANAGEMENT</span>
+          <h2>CYRASOFT</h2>
+          <span>TICKETING TOOL</span>
         </div>
 
         <button
@@ -437,77 +427,9 @@ export default function ClientSidebar({
         </button>
       </div>
 
-      {/* SIDEBAR SEARCH */}
-      <div className={styles.searchContainer}>
-        <button
-          type="button"
-          onClick={handleSearchToggle}
-          className={`${styles.navItem} ${searchOpen ? styles.active : ""}`}
-          aria-expanded={searchOpen}
-        >
-          <Search size={17} strokeWidth={1.8} />
-          <span>Search</span>
-
-          {searchOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
-        </button>
-
-        {searchOpen && (
-          <div className={styles.searchPanel}>
-            <div className={styles.searchInputWrapper}>
-              <Search size={15} />
-
-              <input
-                type="text"
-                placeholder="Search modules..."
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                autoFocus
-                aria-label="Search sidebar modules"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-
-            {searchQuery.trim() && (
-              <div className={styles.searchResults}>
-                {filteredItems.length > 0 ? (
-                  filteredItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={handleResultClick}
-                      className={`${styles.searchResult} ${
-                        pathname === item.href ? styles.searchResultActive : ""
-                      }`}
-                    >
-                      <span>{item.title}</span>
-                      <small>{item.section}</small>
-                    </Link>
-                  ))
-                ) : (
-                  <p className={styles.noSearchResults}>No modules found.</p>
-                )}
-              </div>
-            )}
-
-            {!searchQuery.trim() && (
-              <p className={styles.searchHint}>
-                Type a module name to find it.
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      <nav className={styles.navigation}>{renderItems(navigation)}</nav>
+      <nav className={styles.navigation}>
+        {renderItems(navigation)}
+      </nav>
 
       <div className={styles.sidebarBottom}>
         <button

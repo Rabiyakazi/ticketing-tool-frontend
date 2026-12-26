@@ -1,4 +1,3 @@
-
 "use client";
 
 import TicketField from "./TicketField";
@@ -51,16 +50,15 @@ export default function TicketInformationFields({
         label="Created By"
         name="createdBy"
         value={form.createdBy}
-        onChange={() => {}}
-        readOnly
+        onChange={handleChange}
       />
 
       <TicketField
         label="Created By Email"
         name="createdByEmail"
         value={form.createdByEmail}
-        onChange={() => {}}
-        readOnly
+        onChange={handleChange}
+        type="email"
       />
 
       <TicketField

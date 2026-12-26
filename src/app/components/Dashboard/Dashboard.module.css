@@ -1913,3 +1913,425 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================================
+   FILTERED TICKET RESULTS
+========================================================= */
+
+.filterResults {
+  padding: 20px;
+}
+
+.filterResults .widgetHeader {
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.resultsCount {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  color: #405795;
+  background: #edf0fb;
+  border: 1px solid #e1e6f5;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.filterResultsTableWrap {
+  max-height: 390px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.filterResultsTableWrap .dataTable {
+  min-width: 940px;
+}
+
+.filterResultsTableWrap .dataTable thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.filterResultsTableWrap .dataTable th {
+  background: #f1f1f8;
+}
+
+.filterResultsTableWrap .requestSubject {
+  max-width: 240px;
+}
+
+:global([data-theme="dark"]) .filterResults {
+  color: #e7eaf4;
+  background: linear-gradient(145deg, #252d42, #222a3d);
+  border-color: #37415a;
+  box-shadow: none;
+}
+
+:global([data-theme="dark"]) .filterResults .widgetHeader h2 {
+  color: #e7eaf4;
+}
+
+:global([data-theme="dark"]) .filterResults .widgetHeader p {
+  color: #a3acc1;
+}
+
+:global([data-theme="dark"]) .resultsCount {
+  color: #cbd5f2;
+  background: #303b59;
+  border-color: #465273;
+}
+
+:global([data-theme="dark"]) .filterResultsTableWrap .dataTable th {
+  color: #c1c9db;
+  background: #2c354b;
+  border-color: #3a455e;
+}
+
+:global([data-theme="dark"]) .filterResultsTableWrap .dataTable td {
+  color: #c0c9dc;
+  background: #252d42;
+  border-color: #37415a;
+}
+
+:global([data-theme="dark"]) .filterResultsTableWrap .dataTable tbody tr:hover td {
+  background: #2b354c;
+}
+
+@media (max-width: 650px) {
+  .filterResults {
+    padding: 16px;
+  }
+
+  .filterResults .widgetHeader {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================================
+   TYPOGRAPHY REFINEMENT
+   Keep dashboard text compact and consistent across sections.
+   These overrides intentionally preserve the existing layout,
+   colors, cards, and responsive behaviour.
+========================================================= */
+
+.dashboard {
+  font-size: 11px;
+}
+
+.loadingState {
+  font-size: 12px;
+}
+
+/* Hero */
+.hero h1 {
+  font-size: clamp(24px, 2.7vw, 30px);
+}
+
+.heroContent > p {
+  font-size: 11px;
+}
+
+.heroEyebrow {
+  font-size: 9px;
+}
+
+.heroMeta,
+.updatedText {
+  font-size: 10px;
+}
+
+.createButton {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.refreshButton {
+  width: 36px;
+  min-height: 36px;
+}
+
+/* Dashboard filters */
+.filterHeading h2 {
+  font-size: 12px;
+}
+
+.filterHeading p {
+  font-size: 10px;
+}
+
+.resetButton {
+  min-height: 28px;
+  padding: 4px 9px;
+  gap: 5px;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.resetButton svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 1.8;
+}
+
+.filterField > span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.filterField select {
+  height: 36px;
+  font-size: 11px;
+}
+
+/* Section headings */
+.sectionKicker {
+  font-size: 8px;
+  letter-spacing: 1.35px;
+}
+
+.sectionHeading h2,
+.quickActions h2 {
+  font-size: 17px;
+}
+
+.sectionHint {
+  font-size: 10px;
+}
+
+.liveLabel {
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* Metric cards */
+.metricTop {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.metricCard > strong {
+  font-size: 27px;
+}
+
+.metricCard > small,
+.metricFoot {
+  font-size: 9px;
+}
+
+.metricFoot {
+  font-weight: 600;
+}
+
+/* Progress cards */
+.progressCardTop {
+  font-size: 11px;
+}
+
+.progressNumber {
+  font-size: 25px;
+}
+
+.progressNumber small {
+  font-size: 14px;
+}
+
+.progressCard > p {
+  font-size: 9px;
+}
+
+/* Module overview */
+.moduleInfo strong {
+  font-size: 17px;
+}
+
+.moduleInfo small {
+  font-size: 9px;
+}
+
+/* Analytics widgets */
+.widgetHeader h2 {
+  font-size: 13px;
+}
+
+.widgetHeader p {
+  font-size: 9px;
+}
+
+.chartLegend span,
+.dataLine,
+.dataLine strong {
+  font-size: 10px;
+}
+
+.barValues,
+.chartLabel {
+  font-size: 8px;
+}
+
+.slaCaption {
+  font-size: 9px;
+}
+
+.slaTotal {
+  font-size: 27px;
+}
+
+.slaRows button {
+  font-size: 10px;
+}
+
+/* Tables */
+.dataTable {
+  font-size: 10px;
+}
+
+.dataTable th {
+  padding: 11px 10px;
+  font-size: 9px;
+}
+
+.dataTable td {
+  padding: 11px 10px;
+  font-size: 10px;
+}
+
+.tableReportButton {
+  padding: 5px 8px;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.tableReportButton svg {
+  width: 12px;
+  height: 12px;
+}
+
+.statusBadge {
+  font-size: 9px;
+}
+
+/* Recent requests: compact text link and icon */
+.viewAllLink {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 0 3px 6px;
+  color: var(--dash-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.viewAllLink:hover {
+  color: #2e3e7d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.viewAllLink svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  stroke-width: 1.8;
+}
+
+/* Empty states and quick actions */
+.emptyState strong,
+.emptyTable strong {
+  font-size: 11px;
+}
+
+.emptyState span,
+.emptyTable span {
+  font-size: 9px;
+}
+
+.quickActions p {
+  font-size: 10px;
+}
+
+.quickActionLinks a,
+.quickActionLinks button {
+  min-height: 32px;
+  padding: 0 10px;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.quickActionLinks svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Report dialog */
+.reportHeader h2 {
+  font-size: 16px;
+}
+
+.reportHeader p,
+.reportCount,
+.reportFooter > span {
+  font-size: 9px;
+}
+
+.reportSearch input {
+  font-size: 10px;
+}
+
+.reportFooter button {
+  min-height: 31px;
+  padding: 0 13px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Filtered results count */
+.resultsCount {
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* Mobile typography stays compact without becoming difficult to read. */
+@media (max-width: 650px) {
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .sectionHeading h2,
+  .quickActions h2 {
+    font-size: 16px;
+  }
+
+  .widgetHeader h2 {
+    font-size: 12px;
+  }
+
+  .viewAllLink {
+    font-size: 9px;
+  }
+
+  .viewAllLink svg {
+    width: 11px;
+    height: 11px;
+  }
+}

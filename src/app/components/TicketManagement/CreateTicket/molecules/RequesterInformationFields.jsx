@@ -1,4 +1,3 @@
-
 "use client";
 
 import TicketField from "./TicketField";
@@ -11,14 +10,33 @@ export default function RequesterInformationFields({
 }) {
   return (
     <TicketSection number="02" title="Requester Information">
-      <TicketField
-        label="Requested For"
-        name="requestedFor"
-        value={form.requestedFor}
-        onChange={handleChange}
-        options={options.users}
-        required
-      />
+      <div className="module-form-group">
+        <label className="module-label" htmlFor="requestedFor">
+          Requested For
+          <span className="module-required"> *</span>
+        </label>
+
+        <input
+          id="requestedFor"
+          name="requestedFor"
+          type="text"
+          className="module-input"
+          value={form.requestedFor}
+          onChange={handleChange}
+          list="ticket-requested-for-users"
+          placeholder="Enter or select requester name"
+          required
+        />
+
+        <datalist id="ticket-requested-for-users">
+          {options.users.map((user, index) => (
+            <option
+              key={`${user.value}-${index}`}
+              value={user.value}
+            />
+          ))}
+        </datalist>
+      </div>
 
       <TicketField
         label="Designation"
@@ -28,29 +46,45 @@ export default function RequesterInformationFields({
         readOnly
       />
 
-      <TicketField
-        label="Requested By"
-        name="requestedBy"
-        value={form.requestedBy}
-        onChange={handleChange}
-        options={options.users}
-      />
+      <div className="module-form-group">
+        <label className="module-label" htmlFor="requestedBy">
+          Requested By
+        </label>
+
+        <input
+          id="requestedBy"
+          name="requestedBy"
+          type="text"
+          className="module-input"
+          value={form.requestedBy}
+          onChange={handleChange}
+          list="ticket-requested-by-users"
+          placeholder="Enter or select requester name"
+        />
+
+        <datalist id="ticket-requested-by-users">
+          {options.users.map((user, index) => (
+            <option
+              key={`${user.value}-${index}`}
+              value={user.value}
+            />
+          ))}
+        </datalist>
+      </div>
 
       <TicketField
         label="Email"
         name="email"
         value={form.email}
-        onChange={() => {}}
+        onChange={handleChange}
         type="email"
-        readOnly
       />
 
       <TicketField
         label="Contact No."
         name="contactNo"
         value={form.contactNo}
-        onChange={() => {}}
-        readOnly
+        onChange={handleChange}
       />
 
       <TicketField

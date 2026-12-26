@@ -695,6 +695,13 @@ export default function Dashboard() {
       .slice(0, 7);
   }, [filteredTickets]);
 
+  const matchingTickets = useMemo(() => {
+    return [...filteredTickets].sort((a, b) =>
+      (parseDate(getCreatedDate(b))?.getTime() || 0) -
+      (parseDate(getCreatedDate(a))?.getTime() || 0)
+    );
+  }, [filteredTickets]);
+
   const moduleCounts = useMemo(() => {
     const counts = {};
 
@@ -869,6 +876,75 @@ export default function Dashboard() {
               ))}
             </select>
           </label>
+        </div>
+      </section>
+
+      <section className={`${styles.widget} ${styles.filterResults}`}>
+        <div className={styles.widgetHeader}>
+          <div>
+            <h2>Filtered ticket results</h2>
+            <p>All tickets matching the selected date range, department, and branch.</p>
+          </div>
+          <span className={styles.resultsCount}>
+            {matchingTickets.length} {matchingTickets.length === 1 ? "ticket" : "tickets"}
+          </span>
+        </div>
+
+        <div className={`${styles.tableWrap} ${styles.filterResultsTableWrap}`}>
+          <table className={styles.dataTable}>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Subject</th>
+                <th>Department</th>
+                <th>Branch</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matchingTickets.length ? (
+                matchingTickets.map((ticket, index) => {
+                  const status = getTicketStatus(ticket);
+
+                  return (
+                    <tr key={`${getTicketId(ticket)}-filtered-${index}`}>
+                      <td className={styles.requestId}>{getTicketId(ticket)}</td>
+                      <td className={styles.requestSubject}>{getTicketTitle(ticket)}</td>
+                      <td>{getDepartment(ticket)}</td>
+                      <td>{getBranch(ticket)}</td>
+                      <td>{getPriority(ticket)}</td>
+                      <td>
+                        <span className={`${styles.statusBadge} ${styles[getStatusClass(status)] || ""}`}>
+                          {status}
+                        </span>
+                      </td>
+                      <td>{formatDate(getCreatedDate(ticket))}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className={styles.tableReportButton}
+                          onClick={() => openReport(`Ticket ${getTicketId(ticket)}`, [ticket])}
+                        >
+                          <Eye size={14} /> View
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan="8" className={styles.emptyTable}>
+                    <Inbox size={25} />
+                    <strong>No matching tickets found</strong>
+                    <span>Try changing the date range, department, or branch filter.</span>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </section>
 
